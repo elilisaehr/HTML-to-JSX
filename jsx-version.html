@@ -59,8 +59,10 @@
                 includesText: 'Includes:',
                 features: ['No credit card required', 'Limited Agent requests', 'Limited Tab completions'],
                 buttonText: 'Download',
-                buttonVariant: 'secondary',
+                buttonVariant: 'outline',
             };
+    
+           
             const proPlan = {
                 title: 'Pro',
                 price: '$20/mo.',
@@ -72,9 +74,39 @@
                     'Maximum context windows',
                 ],
                 buttonText: 'Get Pro',
-                buttonVariant: 'primary',
+                buttonVariant: 'outline',
             };
-
+            // primary is the default variant, so we don't need to specify it
+            const enterprisePlan = {
+                title: 'Enterprise',
+                price: '$100/mo.',
+                includesText: 'Everything in Pro, plus:',
+                features: [
+                    'Extended Agent requests',
+                    'Unlimited Tab completions',
+                    'Background Agents',
+                    'Maximum context windows',
+                ],
+                buttonText: 'Get Organization',
+                buttonVariant: 'primary',
+            };    
+            
+            const EliPlan = {
+                title: 'Memorisely Pro',
+                price: '$1000/mo.',
+                includesText: 'Everything in Pro, plus:',
+                features: [
+                    'Extended Agent requests',
+                    'Unlimited Tab completions',
+                    'Background Agents',
+                    'Maximum context windows',
+                ],
+                buttonText: 'Get Memorisely',
+                buttonVariant: 'special',
+            };  
+                  
+           
+         
             return (
                 // <> is a React Fragment - it groups elements without adding extra HTML divs
                 <>
@@ -84,6 +116,8 @@
                         {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
+                        <PricingCard {...enterprisePlan} />
+                        <PricingCard {...EliPlan} />
                     </div>
                 </>
             );
